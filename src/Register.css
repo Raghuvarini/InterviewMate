@@ -1,0 +1,57 @@
+.register-container {
+  min-height: 100vh;
+}
+
+/* Register page uses the same auth design as Login */
+
+.auth-page {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-decoration {
+  pointer-events: none;
+}
+
+.auth-brand {
+  text-decoration: none;
+}
+
+.auth-layout {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-card {
+  position: relative;
+}
+
+.auth-form label {
+  display: block;
+}
+
+.auth-form input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-form input:focus {
+  outline: none;
+}
+
+.auth-switch a {
+  text-decoration: none;
+  color: #b9a8ff;
+  font-weight: 600;
+}
+
+.auth-switch a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .auth-layout {
+    padding-bottom: 30px;
+  }
+}

@@ -1,0 +1,123 @@
+
+.practice-page {
+  min-height: 100vh;
+  padding: 55px 7%;
+  background: #0b1020;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+}
+
+/* Heading */
+.practice-page h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -1px;
+}
+
+.practice-page > p {
+  color: #a7acc5;
+  font-size: 16px;
+  margin-bottom: 45px;
+}
+
+/* Cards Grid */
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* Individual Card */
+.practice-card {
+  background: linear-gradient(145deg, #191f39, #131a30);
+  border: 1px solid #303956;
+  border-radius: 18px;
+  padding: 30px;
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+}
+
+.practice-card:hover {
+  transform: translateY(-7px);
+  border-color: #986cff;
+  box-shadow: 0 12px 35px rgba(128, 85, 232, 0.16);
+}
+
+/* Icons */
+.practice-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(128, 85, 232, 0.16);
+  border: 1px solid rgba(169, 138, 255, 0.25);
+  border-radius: 14px;
+  font-size: 27px;
+  margin-bottom: 22px;
+}
+
+/* Card Heading */
+.practice-card h2 {
+  color: #ffffff;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+/* Description */
+.practice-card p {
+  color: #a7acc5;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+/* Button */
+.practice-card button {
+  margin-top: auto;
+  padding: 11px 19px;
+  background: linear-gradient(90deg, #8055e8, #a16df5);
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.practice-card button:hover {
+  background: linear-gradient(90deg, #6d43d1, #8954e5);
+  box-shadow: 0 5px 18px rgba(128, 85, 232, 0.3);
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .practice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .practice-page {
+    padding: 35px 20px;
+  }
+
+  .practice-page h1 {
+    font-size: 28px;
+  }
+
+  .practice-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .practice-card {
+    padding: 24px;
+  }
+}
