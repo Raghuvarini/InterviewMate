@@ -24,12 +24,14 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
-        CorsConfiguration configuration = new configuration.setAllowedOrigins(
-    List.of(
-        "http://localhost:5173",
-        "https://interview-mate-theta.vercel.app"
-    )
-);
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(
+            List.of(
+                "http://localhost:5173",
+                "https://interview-mate-theta.vercel.app"
+            )
+        );
 
         configuration.setAllowedMethods(
             List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
@@ -60,16 +62,16 @@ public class SecurityConfig {
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
             .authorizeHttpRequests(auth -> auth
-            	    .requestMatchers(
-            	        "/api/users/register",
-            	        "/api/users/login",
-            	        "/error"
-            	    ).permitAll()
-            	    .requestMatchers(
-            	        org.springframework.http.HttpMethod.OPTIONS, "/**"
-            	    ).permitAll()
-            	    .anyRequest().authenticated()
-            	)
+                .requestMatchers(
+                    "/api/users/register",
+                    "/api/users/login",
+                    "/error"
+                ).permitAll()
+                .requestMatchers(
+                    org.springframework.http.HttpMethod.OPTIONS, "/**"
+                ).permitAll()
+                .anyRequest().authenticated()
+            )
             .addFilterBefore(
                 jwtAuthenticationFilter,
                 UsernamePasswordAuthenticationFilter.class
