@@ -37,7 +37,7 @@ function WebTechnologiesPractice() {
     completionPercentage: 0
   })
 
-  const API = 'http://localhost:8080'
+  const API = 'https://interviewmate-00d0.onrender.com'
   const token = localStorage.getItem('token')
 
   const currentQuestion = questions[currentIndex]
@@ -129,6 +129,7 @@ function WebTechnologiesPractice() {
         setEvaluation(null)
         setEvaluationError('')
         setVoiceError('')
+        
         setProgress({
           totalQuestions: 0,
           answeredQuestions: 0,

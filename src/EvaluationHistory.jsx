@@ -13,7 +13,7 @@ function EvaluationHistory() {
         const token = localStorage.getItem('token')
 
         const response = await fetch(
-          'http://localhost:8080/api/evaluation/history',
+          'https://interviewmate-00d0.onrender.com/api/evaluation/history',
           {
             headers: {
               Authorization: `Bearer ${token}`

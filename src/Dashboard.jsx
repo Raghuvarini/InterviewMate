@@ -19,7 +19,7 @@ function Dashboard() {
         const token = localStorage.getItem('token')
 
         const response = await fetch(
-          'http://localhost:8080/api/users/me',
+          'https://interviewmate-00d0.onrender.com/api/users/me',
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -48,7 +48,7 @@ function Dashboard() {
         const token = localStorage.getItem('token')
 
         const response = await fetch(
-          'http://localhost:8080/api/evaluation/summary',
+          'https://interviewmate-00d0.onrender.com/api/evaluation/summary',
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -79,7 +79,7 @@ function Dashboard() {
         const token = localStorage.getItem('token')
 
         const response = await fetch(
-          'http://localhost:8080/api/questions/count',
+          'https://interviewmate-00d0.onrender.com/api/questions/count',
           {
             headers: {
               Authorization: `Bearer ${token}`
