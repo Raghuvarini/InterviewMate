@@ -92,7 +92,29 @@ public class QuestionController {
         return ResponseEntity.ok(questions);
     }
 
-    // 4. Get questions by category and topic
+    // 4. Get questions by category and difficulty
+
+    @GetMapping("/category/{category}/difficulty/{difficulty}")
+    public ResponseEntity<List<QuestionResponse>> getByCategoryAndDifficulty(
+            @PathVariable String category,
+            @PathVariable String difficulty) {
+
+        List<QuestionResponse> questions =
+                questionRepository.findAllByCategoryAndDifficulty(
+                        category, difficulty)
+                .stream()
+                .map(q -> new QuestionResponse(
+                        q.getId(),
+                        q.getCategory(),
+                        q.getTopic(),
+                        q.getQuestionText(),
+                        q.getDifficulty()))
+                .toList();
+
+        return ResponseEntity.ok(questions);
+    }
+
+    // 5. Get questions by category and topic
 
     @GetMapping("/category/{category}/topic/{topic}")
     public ResponseEntity<List<QuestionResponse>> getByCategoryAndTopic(
@@ -115,7 +137,7 @@ public class QuestionController {
         return ResponseEntity.ok(questions);
     }
 
-    // 5. Submit or update candidate answer
+    // 6. Submit or update candidate answer
 
     @PostMapping("/{questionId}/answer")
     public ResponseEntity<String> submitAnswer(
@@ -131,13 +153,9 @@ public class QuestionController {
                     .body("Question not found");
         }
 
-        // Check whether an answer already exists
-
         InterviewAnswer existingAnswer =
                 answerRepository.findByUserEmailAndQuestionId(
                         email, questionId).orElse(null);
-
-        // Update existing answer
 
         if (existingAnswer != null) {
 
@@ -149,8 +167,6 @@ public class QuestionController {
             return ResponseEntity.ok("Answer updated successfully");
         }
 
-        // Get questions from the same category and topic
-
         List<Question> questions =
                 questionRepository
                 .findByCategoryIgnoreCaseAndTopicIgnoreCase(
@@ -158,8 +174,6 @@ public class QuestionController {
                         question.getTopic());
 
         questions.sort(Comparator.comparing(Question::getId));
-
-        // Prevent skipping previous unanswered questions
 
         for (Question previousQuestion : questions) {
 
@@ -179,8 +193,6 @@ public class QuestionController {
             }
         }
 
-        // Save new answer
-
         InterviewAnswer answer = new InterviewAnswer(
                 email,
                 questionId,
@@ -193,7 +205,7 @@ public class QuestionController {
                 .body("Answer submitted successfully");
     }
 
-    // 6. Get next unanswered question
+    // 7. Get next unanswered question
 
     @GetMapping("/next")
     public ResponseEntity<?> getNextQuestion(
@@ -238,31 +250,36 @@ public class QuestionController {
                 "Congratulations! You completed all questions.");
     }
 
-    // 7. Get candidate interview progress
+    // 8. Get candidate interview progress
 
     @GetMapping("/progress")
     public ResponseEntity<?> getProgress(
             @RequestParam String category,
             @RequestParam(required = false) String topic,
+            @RequestParam(required = false) String difficulty,
             @AuthenticationPrincipal String email) {
 
         List<Question> questions;
 
-        if (topic == null || topic.isBlank()) {
-
-            questions = questionRepository.findAllByCategory(category);
-
-        } else {
-
+        if (topic != null && !topic.isBlank()) {
             questions =
                     questionRepository
                     .findByCategoryIgnoreCaseAndTopicIgnoreCase(
                             category, topic);
+        } else {
+            questions = questionRepository.findAllByCategory(category);
+        }
+
+        if (difficulty != null && !difficulty.isBlank()) {
+            questions = questions.stream()
+                    .filter(q -> q.getDifficulty() != null
+                            && q.getDifficulty().equalsIgnoreCase(difficulty))
+                    .toList();
         }
 
         if (questions.isEmpty()) {
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body("No questions found for this category");
+                    .body("No questions found for this category and difficulty");
         }
 
         int totalQuestions = questions.size();
@@ -279,8 +296,7 @@ public class QuestionController {
             }
         }
 
-        int remainingQuestions =
-                totalQuestions - answeredQuestions;
+        int remainingQuestions = totalQuestions - answeredQuestions;
 
         double percentage =
                 (answeredQuestions * 100.0) / totalQuestions;
@@ -288,6 +304,7 @@ public class QuestionController {
         return ResponseEntity.ok(
                 Map.of(
                         "category", category,
+                        "difficulty", difficulty == null ? "All" : difficulty,
                         "totalQuestions", totalQuestions,
                         "answeredQuestions", answeredQuestions,
                         "remainingQuestions", remainingQuestions,
@@ -296,7 +313,7 @@ public class QuestionController {
         );
     }
 
-    // 8. Get total submitted answer count
+    // 9. Get total submitted answer count
 
     @GetMapping("/count")
     public ResponseEntity<?> getSubmittedAnswerCount(
