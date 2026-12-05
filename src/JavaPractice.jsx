@@ -1,9 +1,19 @@
 
 import { useEffect, useState, useRef } from 'react'
+import { useParams } from 'react-router-dom'
 import './JavaPractice.css'
 
 function JavaPractice() {
   const [questions, setQuestions] = useState([])
+  const { difficulty: difficultyParam } = useParams()
+
+  const difficulty =
+    difficultyParam?.toLowerCase() === 'medium'
+      ? 'Medium'
+      : difficultyParam?.toLowerCase() === 'hard'
+        ? 'Hard'
+        : 'Easy'
+
   const [currentIndex, setCurrentIndex] = useState(0)
   const [userAnswer, setUserAnswer] = useState('')
   const [loading, setLoading] = useState(true)
@@ -36,7 +46,7 @@ function JavaPractice() {
       const token = localStorage.getItem('token')
 
       const response = await fetch(
-        `${API}/api/questions/progress?category=Java`,
+        `${API}/api/questions/progress?category=Java&difficulty=${difficulty}`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -89,7 +99,6 @@ function JavaPractice() {
         remainingQuestions: remaining,
         completionPercentage: Math.round(percentage)
       })
-
     } catch (err) {
       console.error('Progress error:', err)
 
@@ -100,14 +109,28 @@ function JavaPractice() {
     }
   }
 
-  // Fetch Java questions
+  // Fetch Java questions according to URL difficulty
   useEffect(() => {
     const fetchQuestions = async () => {
       try {
+        setLoading(true)
+        setError('')
+        setQuestions([])
+        setCurrentIndex(0)
+        setUserAnswer('')
+        setMessage('')
+        setSubmitted(false)
+        setEvaluation(null)
+        setEvaluationError('')
+        setVoiceError('')
+
+        stopVoice()
+        window.speechSynthesis?.cancel()
+
         const token = localStorage.getItem('token')
 
         const response = await fetch(
-          `${API}/api/questions/category/Java`,
+          `${API}/api/questions/category/Java/difficulty/${difficulty}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -123,7 +146,6 @@ function JavaPractice() {
 
         setQuestions(data)
         await fetchProgress(data.length)
-
       } catch (err) {
         setError(err.message)
       } finally {
@@ -132,11 +154,11 @@ function JavaPractice() {
     }
 
     fetchQuestions()
-  }, [])
+  }, [difficulty])
 
   const currentQuestion = questions[currentIndex]
 
-  // Set up voice recognition for the current question
+  // Set up voice recognition
   useEffect(() => {
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition
@@ -242,7 +264,7 @@ function JavaPractice() {
 
   // Read question aloud
   const speakQuestion = () => {
-    if (!('speechSynthesis' in window)) {
+    if (!('speechSynthesis' in window) || !currentQuestion) {
       setVoiceError(
         'Text-to-speech is not supported in this browser.'
       )
@@ -303,7 +325,6 @@ function JavaPractice() {
       setMessage(result || 'Answer submitted successfully!')
 
       await fetchProgress(questions.length)
-
     } catch (err) {
       setMessage(err.message)
     } finally {
@@ -354,7 +375,6 @@ function JavaPractice() {
       }
 
       setEvaluation(result.evaluation ?? result)
-
     } catch (err) {
       setEvaluationError(err.message)
     } finally {
@@ -397,7 +417,7 @@ function JavaPractice() {
   if (questions.length === 0) {
     return (
       <div className="java-practice-page">
-        <h2>No Java questions available.</h2>
+        <h2>No Java questions available for {difficulty} level.</h2>
       </div>
     )
   }
@@ -407,45 +427,6 @@ function JavaPractice() {
   return (
     <div className="java-practice-page">
 
-      <style>{`
-        .voice-practice-controls {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 12px;
-          margin: 18px 0;
-        }
-
-        .voice-practice-btn {
-          background: #303b61;
-          color: white;
-          border: 1px solid #68749b;
-          border-radius: 8px;
-          padding: 12px 18px;
-          cursor: pointer;
-          font-weight: 600;
-        }
-
-        .voice-practice-btn:hover:not(:disabled) {
-          background: #46547d;
-        }
-
-        .voice-practice-btn:disabled {
-          opacity: 0.5;
-          cursor: not-allowed;
-        }
-
-        .voice-listening {
-          color: #16c784;
-          font-weight: 600;
-          margin-top: 10px;
-        }
-
-        .voice-error {
-          color: #ff8585;
-          margin-top: 10px;
-        }
-      `}</style>
-
       {/* Page Header */}
       <div className="java-practice-header">
         <span>TECHNICAL PRACTICE / JAVA</span>
@@ -453,7 +434,7 @@ function JavaPractice() {
         <h1>Java Interview Practice</h1>
 
         <p>
-          Strengthen your Java fundamentals, one question at a time.
+          {difficulty} Level — Strengthen your Java knowledge.
         </p>
       </div>
 
@@ -492,7 +473,8 @@ function JavaPractice() {
       <div className="java-question-card">
 
         <span className="question-number">
-          QUESTION {String(currentIndex + 1).padStart(2, '0')} OF {questions.length}
+          {difficulty.toUpperCase()} LEVEL — QUESTION{' '}
+          {String(currentIndex + 1).padStart(2, '0')} OF {questions.length}
         </span>
 
         <h2>{currentQuestion.questionText}</h2>
@@ -501,7 +483,6 @@ function JavaPractice() {
           Type your answer or speak your answer using the microphone.
         </p>
 
-        {/* Listen to Question */}
         <button
           type="button"
           className="voice-practice-btn"
@@ -510,7 +491,6 @@ function JavaPractice() {
           🔊 Listen to Question
         </button>
 
-        {/* Answer Text Area */}
         <textarea
           value={userAnswer}
           onChange={(e) => setUserAnswer(e.target.value)}
@@ -519,7 +499,6 @@ function JavaPractice() {
           disabled={submitted}
         />
 
-        {/* Voice Controls */}
         <div className="voice-practice-controls">
 
           <button
@@ -554,7 +533,6 @@ function JavaPractice() {
           </p>
         )}
 
-        {/* Submit Answer */}
         <button
           className="submit-answer-btn"
           onClick={submitAnswer}
@@ -573,7 +551,6 @@ function JavaPractice() {
           </p>
         )}
 
-        {/* Evaluate Button */}
         {submitted && (
           <div>
             <button
@@ -596,7 +573,6 @@ function JavaPractice() {
           </p>
         )}
 
-        {/* Evaluation Results */}
         {evaluation && (
           <div className="ai-evaluation">
 
@@ -659,7 +635,6 @@ function JavaPractice() {
           </div>
         )}
 
-        {/* Navigation */}
         <div className="question-navigation">
 
           <button

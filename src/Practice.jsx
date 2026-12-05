@@ -1,4 +1,3 @@
-
 import './Practice.css'
 import { useNavigate } from 'react-router-dom'
 
@@ -14,7 +13,7 @@ const categories = [
     title: 'Spring Boot',
     description: 'Annotations, REST APIs, Spring Data JPA',
     icon: '🍃',
-    path: '/practice/spring-boot',
+    path: '/practice/springboot',
     available: true
   },
   {
@@ -32,18 +31,18 @@ const categories = [
     available: true
   },
   {
-  title: 'Web Technologies',
-  description: 'HTML, CSS, JavaScript and React',
-  icon: '🌐',
-  path: '/practice/web-technologies',
-  available: true
+    title: 'Web Technologies',
+    description: 'HTML, CSS, JavaScript and React',
+    icon: '🌐',
+    path: '/practice/web-technologies',
+    available: true
   },
   {
-  title: "HR Interview",
-  description: "Self Introduction, Strengths and HR Questions",
-  icon: "💼",
-  path: "/practice/hr",
-  available: true
+    title: 'HR Interview',
+    description: 'Self Introduction, Strengths and HR Questions',
+    icon: '💼',
+    path: '/practice/hr',
+    available: true
   }
 ]
 

@@ -8,6 +8,8 @@
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 * {
@@ -19,6 +21,7 @@
 body {
   min-width: 320px;
   background: #0b0d1b;
+  overflow-x: hidden;
 }
 
 a {

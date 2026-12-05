@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom'
 import Login from './Login'
 import Register from './Register'
 import './App.css'
@@ -9,9 +9,15 @@ import EvaluationHistory from './EvaluationHistory'
 import SpringBootPractice from './SpringBootPractice'
 import SQLPractice from './SQLPractice'
 import DSAPractice from './DSAPractice'
-import WebTechnologiesPractice from './WebTechnologiesPractice';
-import HRPractice from "./HRPractice";
+import WebTechnologiesPractice from './WebTechnologiesPractice'
+import HRPractice from './HRPractice'
 import MockInterview from './MockInterview'
+import JavaDifficulty from './JavaDifficulty'
+import SpringBootDifficulty from './SpringBootDifficulty'
+import SQLDifficulty from './SQLDifficulty'
+import DSADifficulty from './DSADifficulty'
+import WebTechnologiesDifficulty from './WebTechnologiesDifficulty'
+import HRDifficulty from './HRDifficulty'
 
 function Home() {
   return (
@@ -248,33 +254,55 @@ function Home() {
     </div>
   )
 }
-
-
 function App() {
   return (
     <BrowserRouter>
-<Routes>
-  <Route path="/" element={<Home />} />
-  <Route path="/login" element={<Login />} />
-  <Route path="/register" element={<Register />} />
-  <Route path="/dashboard" element={<Dashboard />} />
-  <Route path="/practice" element={<Practice />} />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/dashboard" element={<Dashboard />} />
 
-  <Route path="/practice/java" element={<JavaPractice />} />
-  <Route path="/practice/spring-boot" element={<SpringBootPractice />} />
-  <Route path="/practice/sql" element={<SQLPractice />} />
-  <Route path="/practice/dsa" element={<DSAPractice />} />
-  <Route path="/practice/web-technologies" element={<WebTechnologiesPractice />} />
-  <Route path="/practice/hr" element={<HRPractice />} />
+        <Route path="/practice" element={<Practice />} />
 
-  <Route path="/history" element={<EvaluationHistory />} />
+        {/* Java */}
+        <Route path="/practice/java" element={<JavaDifficulty />} />
+        <Route path="/practice/java/:difficulty" element={<JavaPractice />} />
 
-   <Route
-  path="/mock-interview"
-  element={<MockInterview />}
-/>
+        {/* Spring Boot */}
+        <Route path="/practice/springboot" element={<SpringBootDifficulty />} />
+        <Route path="/practice/springboot/:difficulty" element={<SpringBootPractice />} />
+        <Route
+          path="/practice/spring-boot"
+          element={<Navigate to="/practice/springboot" replace />}
+        />
 
-</Routes>     
+        {/* SQL */}
+        <Route path="/practice/sql" element={<SQLDifficulty />} />
+        <Route path="/practice/sql/:difficulty" element={<SQLPractice />} />
+
+        {/* DSA */}
+        <Route path="/practice/dsa" element={<DSADifficulty />} />
+        <Route path="/practice/dsa/:difficulty" element={<DSAPractice />} />
+
+        {/* Web Technologies */}
+        <Route
+          path="/practice/web-technologies"
+          element={<WebTechnologiesDifficulty />}
+        />
+        <Route
+          path="/practice/web-technologies/:difficulty"
+          element={<WebTechnologiesPractice />}
+        />
+
+        {/* HR */}
+        <Route path="/practice/hr" element={<HRDifficulty />} />
+        <Route path="/practice/hr/:difficulty" element={<HRPractice />} />
+
+        {/* Other pages */}
+        <Route path="/history" element={<EvaluationHistory />} />
+        <Route path="/mock-interview" element={<MockInterview />} />
+      </Routes>
     </BrowserRouter>
   )
 }

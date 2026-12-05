@@ -1,10 +1,16 @@
 
 import { useEffect, useState, useRef } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import './JavaPractice.css'
 
 function WebTechnologiesPractice() {
   const navigate = useNavigate()
+  const { difficulty: selectedDifficulty } = useParams()
+
+  const difficulty =
+    selectedDifficulty?.toLowerCase() === 'easy' ? 'Easy' :
+    selectedDifficulty?.toLowerCase() === 'medium' ? 'Medium' :
+    'Hard'
 
   const [questions, setQuestions] = useState([])
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -36,11 +42,11 @@ function WebTechnologiesPractice() {
 
   const currentQuestion = questions[currentIndex]
 
-  // Fetch progress
+  // Fetch progress for selected difficulty
   const fetchProgress = async (totalFallback = questions.length) => {
     try {
       const response = await fetch(
-        `${API}/api/questions/progress?category=Web Technologies`,
+        `${API}/api/questions/progress?category=Web%20Technologies&difficulty=${difficulty}`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -104,7 +110,7 @@ function WebTechnologiesPractice() {
     }
   }
 
-  // Fetch questions
+  // Fetch questions based on difficulty
   useEffect(() => {
     const fetchQuestions = async () => {
       if (!token) {
@@ -113,8 +119,25 @@ function WebTechnologiesPractice() {
       }
 
       try {
+        setLoading(true)
+        setError('')
+        setQuestions([])
+        setCurrentIndex(0)
+        setAnswer('')
+        setMessage('')
+        setSubmitted(false)
+        setEvaluation(null)
+        setEvaluationError('')
+        setVoiceError('')
+        setProgress({
+          totalQuestions: 0,
+          answeredQuestions: 0,
+          remainingQuestions: 0,
+          completionPercentage: 0
+        })
+
         const response = await fetch(
-          `${API}/api/questions/category/Web%20Technologies`,
+          `${API}/api/questions/category/Web%20Technologies/difficulty/${difficulty}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -139,7 +162,7 @@ function WebTechnologiesPractice() {
     }
 
     fetchQuestions()
-  }, [])
+  }, [difficulty])
 
   // Voice recognition
   useEffect(() => {
@@ -424,8 +447,8 @@ function WebTechnologiesPractice() {
 
       {/* Header */}
       <div className="java-practice-header">
-        <span>TECHNICAL PRACTICE / WEB TECHNOLOGIES</span>
-        <h1>Web Technologies Interview Practice</h1>
+        <span>TECHNICAL PRACTICE / WEB TECHNOLOGIES / {difficulty.toUpperCase()}</span>
+        <h1>Web Technologies Interview Practice - {difficulty}</h1>
         <p>
           Strengthen your HTML, CSS, JavaScript and React fundamentals,
           one question at a time.
@@ -436,7 +459,7 @@ function WebTechnologiesPractice() {
       <div className="java-progress">
 
         <div className="progress-summary">
-          <span>Web Technologies Practice Progress</span>
+          <span>Web Technologies {difficulty} Practice Progress</span>
           <strong>
             {progress.completionPercentage}% Completed
           </strong>

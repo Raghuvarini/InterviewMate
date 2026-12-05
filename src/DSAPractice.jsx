@@ -1,8 +1,16 @@
 
 import { useEffect, useState, useRef } from 'react'
+import { useParams } from 'react-router-dom'
 import './JavaPractice.css'
 
 function DSAPractice() {
+  const { difficulty: selectedDifficulty } = useParams()
+
+  const difficulty =
+    selectedDifficulty?.toLowerCase() === 'easy' ? 'Easy' :
+    selectedDifficulty?.toLowerCase() === 'medium' ? 'Medium' :
+    'Hard'
+
   const [questions, setQuestions] = useState([])
   const [currentIndex, setCurrentIndex] = useState(0)
   const [answer, setAnswer] = useState('')
@@ -36,7 +44,7 @@ function DSAPractice() {
   const fetchProgress = async (totalFallback = questions.length) => {
     try {
       const response = await fetch(
-        `${API}/api/questions/progress?category=DSA`,
+        `${API}/api/questions/progress?category=DSA&difficulty=${difficulty}`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -100,15 +108,33 @@ function DSAPractice() {
     }
   }
 
+  // Fetch questions based on difficulty
   useEffect(() => {
     const fetchQuestions = async () => {
       try {
+        setLoading(true)
+        setError('')
+        setQuestions([])
+        setCurrentIndex(0)
+        setAnswer('')
+        setMessage('')
+        setSubmitted(false)
+        setEvaluation(null)
+        setEvaluationError('')
+        setVoiceError('')
+        setProgress({
+          totalQuestions: 0,
+          answeredQuestions: 0,
+          remainingQuestions: 0,
+          completionPercentage: 0
+        })
+
         if (!token) {
           throw new Error('Please login again.')
         }
 
         const response = await fetch(
-          `${API}/api/questions/category/DSA`,
+          `${API}/api/questions/category/DSA/difficulty/${difficulty}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -133,7 +159,7 @@ function DSAPractice() {
     }
 
     fetchQuestions()
-  }, [])
+  }, [difficulty])
 
   // Voice recognition
   useEffect(() => {
@@ -418,8 +444,8 @@ function DSAPractice() {
 
       {/* Header */}
       <div className="java-practice-header">
-        <span>TECHNICAL PRACTICE / DSA</span>
-        <h1>DSA Interview Practice</h1>
+        <span>TECHNICAL PRACTICE / DSA / {difficulty.toUpperCase()}</span>
+        <h1>DSA Interview Practice - {difficulty}</h1>
         <p>
           Strengthen your Data Structures and Algorithms fundamentals,
           one question at a time.
@@ -430,7 +456,7 @@ function DSAPractice() {
       <div className="java-progress">
 
         <div className="progress-summary">
-          <span>DSA Practice Progress</span>
+          <span>DSA {difficulty} Practice Progress</span>
           <strong>
             {progress.completionPercentage}% Completed
           </strong>

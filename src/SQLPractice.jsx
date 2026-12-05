@@ -1,8 +1,16 @@
 
 import { useEffect, useState, useRef } from 'react'
+import { useParams } from 'react-router-dom'
 import './JavaPractice.css'
 
 function SQLPractice() {
+  const { difficulty: selectedDifficulty } = useParams()
+
+  const difficulty =
+    selectedDifficulty?.toLowerCase() === 'easy' ? 'Easy' :
+    selectedDifficulty?.toLowerCase() === 'medium' ? 'Medium' :
+    'Hard'
+
   const [questions, setQuestions] = useState([])
   const [currentIndex, setCurrentIndex] = useState(0)
   const [answer, setAnswer] = useState('')
@@ -34,7 +42,7 @@ function SQLPractice() {
   const fetchProgress = async (totalFallback = questions.length) => {
     try {
       const response = await fetch(
-        `${API}/api/questions/progress?category=SQL`,
+        `${API}/api/questions/progress?category=SQL&difficulty=${difficulty}`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -98,11 +106,24 @@ function SQLPractice() {
     }
   }
 
+  // Fetch questions based on difficulty
   useEffect(() => {
     const fetchQuestions = async () => {
       try {
+        setLoading(true)
+        setError('')
+        setQuestions([])
+        setCurrentIndex(0)
+
+        setProgress({
+          totalQuestions: 0,
+          answeredQuestions: 0,
+          remainingQuestions: 0,
+          completionPercentage: 0
+        })
+
         const response = await fetch(
-          `${API}/api/questions/category/SQL`,
+          `${API}/api/questions/category/SQL/difficulty/${difficulty}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -116,8 +137,15 @@ function SQLPractice() {
 
         const data = await response.json()
         setQuestions(data)
+      setCurrentIndex(0)
+      setAnswer('')
+      setMessage('')
+      setSubmitted(false)
+      setEvaluation(null)
+      setEvaluationError('')
+      setVoiceError('')
+      await fetchProgress(data.length)
 
-        await fetchProgress(data.length)
 
       } catch (err) {
         setError(err.message)
@@ -127,7 +155,7 @@ function SQLPractice() {
     }
 
     fetchQuestions()
-  }, [])
+  }, [difficulty])
 
   // Voice recognition
   useEffect(() => {
@@ -412,8 +440,8 @@ function SQLPractice() {
 
       {/* Header */}
       <div className="java-practice-header">
-        <span>TECHNICAL PRACTICE / SQL</span>
-        <h1>SQL Interview Practice</h1>
+        <span>TECHNICAL PRACTICE / SQL / {difficulty.toUpperCase()}</span>
+        <h1>SQL Interview Practice - {difficulty}</h1>
         <p>
           Strengthen your SQL fundamentals, one question at a time.
         </p>
@@ -423,7 +451,7 @@ function SQLPractice() {
       <div className="java-progress">
 
         <div className="progress-summary">
-          <span>SQL Practice Progress</span>
+          <span>SQL {difficulty} Practice Progress</span>
           <strong>
             {progress.completionPercentage}% Completed
           </strong>

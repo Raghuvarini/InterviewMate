@@ -121,3 +121,96 @@
     padding: 24px;
   }
 }
+
+.difficulty-heading {
+  margin-bottom: 30px;
+}
+
+.difficulty-heading > span {
+  color: #929fc9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.difficulty-heading h1 {
+  margin: 12px 0;
+}
+
+.java-level-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+
+.java-level-card {
+  padding: 30px;
+  border-radius: 18px;
+  border: 1px solid #465273;
+  background: #202a46;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  transition: 0.25s ease;
+}
+
+.java-level-card:hover {
+  transform: translateY(-6px);
+}
+
+.java-level-icon {
+  font-size: 36px;
+}
+
+.java-level-card h2 {
+  margin: 18px 0 8px;
+}
+
+.java-level-card p {
+  color: #c0c8dc;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.java-level-card button {
+  padding: 12px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.java-level-card.easy {
+  border-top: 4px solid #35cf91;
+}
+
+.java-level-card.easy button {
+  background: #35cf91;
+  color: #102b23;
+}
+
+.java-level-card.medium {
+  border-top: 4px solid #ffb84d;
+}
+
+.java-level-card.medium button {
+  background: #ffb84d;
+  color: #35240d;
+}
+
+.java-level-card.hard {
+  border-top: 4px solid #ff7777;
+}
+
+.java-level-card.hard button {
+  background: #ff7777;
+  color: #351616;
+}
+
+@media (max-width: 750px) {
+  .java-level-grid {
+    grid-template-columns: 1fr;
+  }
+}
