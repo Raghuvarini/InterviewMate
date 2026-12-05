@@ -24,11 +24,12 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
-        CorsConfiguration configuration = new CorsConfiguration();
-
-        configuration.setAllowedOrigins(
-            List.of("http://localhost:5173")
-        );
+        CorsConfiguration configuration = new configuration.setAllowedOrigins(
+    List.of(
+        "http://localhost:5173",
+        "https://interview-mate-theta.vercel.app"
+    )
+);
 
         configuration.setAllowedMethods(
             List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
